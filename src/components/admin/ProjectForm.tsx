@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import Image from "next/image";
 import {
   AlertCircle,
   CheckCircle2,
@@ -522,9 +523,12 @@ export function ProjectForm({
 
             {thumbnailUrl && (
               <div className="mt-3 overflow-hidden rounded-xl border border-[rgba(149,172,192,0.14)] bg-midnight">
-                <img
+                <Image
                   src={thumbnailUrl}
                   alt="Project thumbnail preview"
+                  width={640}
+                  height={360}
+                  unoptimized
                   className="aspect-video w-full object-cover"
                 />
               </div>

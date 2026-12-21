@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { Clapperboard, Clock, Compass } from "lucide-react";
 import { getOptimizedImageUrl } from "@/lib/media-url";
@@ -29,9 +30,12 @@ export function AboutSection({ profile }: AboutSectionProps) {
               <div className="relative w-full overflow-hidden rounded-xl bg-dark-navy">
                 {profile.profileImage ? (
                   <div className="relative w-full overflow-hidden">
-                    <img
+                    <Image
                       src={getOptimizedImageUrl(profile.profileImage, 1000)}
                       alt={`${profile.name} — Video Editor`}
+                      width={1000}
+                      height={1000}
+                      unoptimized
                       className="block h-auto w-full object-contain brightness-[0.94] contrast-[1.06] saturate-[0.78]"
                     />
                     {/* Midnight Network cinematic colour grade & vignette */}

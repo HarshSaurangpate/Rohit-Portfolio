@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -395,9 +396,12 @@ export function AdminDashboardClient({
                       className="flex items-center justify-between gap-3 rounded-xl border border-[rgba(149,172,192,0.12)] bg-midnight/70 p-3"
                     >
                       <div className="flex min-w-0 items-center gap-3">
-                        <img
+                        <Image
                           src={p.thumbnailUrl}
                           alt={p.title}
+                          width={64}
+                          height={40}
+                          unoptimized
                           className="h-10 w-16 rounded-lg object-cover"
                         />
                         <div className="min-w-0">
@@ -501,9 +505,12 @@ export function AdminDashboardClient({
                     className="flex flex-col justify-between gap-4 rounded-2xl border border-[rgba(149,172,192,0.16)] bg-dark-navy p-4 sm:flex-row sm:items-center"
                   >
                     <div className="flex items-center gap-4">
-                      <img
+                      <Image
                         src={project.thumbnailUrl}
                         alt={project.title}
+                        width={112}
+                        height={64}
+                        unoptimized
                         className="h-16 w-28 shrink-0 rounded-xl object-cover bg-midnight"
                       />
                       <div className="min-w-0">
@@ -773,9 +780,12 @@ export function AdminDashboardClient({
               <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-[rgba(149,172,192,0.24)] bg-midnight">
                 {profile.profileImage ? (
                   <>
-                    <img
+                    <Image
                       src={profile.profileImage}
                       alt={profile.name}
+                      width={80}
+                      height={80}
+                      unoptimized
                       className="h-full w-full object-cover brightness-[0.94] contrast-[1.06] saturate-[0.78]"
                     />
                     <div

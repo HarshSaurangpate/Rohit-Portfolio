@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { Film, Loader2, Play, Sparkles } from "lucide-react";
 import { PROJECT_CATEGORIES } from "@/lib/defaults";
@@ -183,17 +184,18 @@ export function SelectedWorks({
                           </span>
                         </div>
                       ) : (
-                        <img
+                        <Image
                           src={getOptimizedImageUrl(project.thumbnailUrl, 900)}
                           alt={project.title}
-                          loading="lazy"
+                          fill
+                          unoptimized
                           onError={() =>
                             setFailedImages((prev) => ({
                               ...prev,
                               [project._id]: true,
                             }))
                           }
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       )}
 
