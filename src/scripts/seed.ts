@@ -55,7 +55,13 @@ async function seed() {
     });
     console.log("Created default Rohit portfolio profile.");
   } else {
-    console.log("Existing profile found; skipping default profile creation.");
+    if (!existingProfile.profileImage) {
+      existingProfile.profileImage = DEFAULT_PROFILE.profileImage;
+      await existingProfile.save();
+      console.log("Updated existing profile with default profile image.");
+    } else {
+      console.log("Existing profile found; skipping default profile creation.");
+    }
   }
 
   process.exit(0);

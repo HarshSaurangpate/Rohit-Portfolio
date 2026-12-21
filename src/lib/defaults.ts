@@ -73,7 +73,7 @@ export const DEFAULT_PROFILE: ProfileData = {
   experienceLabel: "6–12 Months",
   creativeApproach:
     "Every cut serves the story. From pacing and rhythm to colour tone and sound design, I focus on intentional editing that elevates raw clips into memorable visual narratives.",
-  profileImage: "",
+  profileImage: "/images/rohit-profile.jpg",
   profileImageFileId: "",
   heroHeadline: "I TURN RAW FOOTAGE INTO STORIES.",
   heroDescription:

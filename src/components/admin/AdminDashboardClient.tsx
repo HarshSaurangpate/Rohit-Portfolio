@@ -770,13 +770,19 @@ export function AdminDashboardClient({
         {activeTab === "profile" && (
           <div className="max-w-3xl space-y-6 rounded-2xl border border-[rgba(149,172,192,0.16)] bg-dark-navy p-6">
             <div className="flex flex-wrap items-center gap-5">
-              <div className="h-20 w-20 overflow-hidden rounded-2xl border border-[rgba(149,172,192,0.2)] bg-midnight">
+              <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-[rgba(149,172,192,0.24)] bg-midnight">
                 {profile.profileImage ? (
-                  <img
-                    src={profile.profileImage}
-                    alt={profile.name}
-                    className="h-full w-full object-cover"
-                  />
+                  <>
+                    <img
+                      src={profile.profileImage}
+                      alt={profile.name}
+                      className="h-full w-full object-cover brightness-[0.94] contrast-[1.06] saturate-[0.78]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-navy/20 mix-blend-color"
+                    />
+                  </>
                 ) : (
                   <div className="flex h-full w-full items-center justify-center font-display text-xl font-bold text-ice-blue">
                     R®

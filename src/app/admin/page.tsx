@@ -92,7 +92,7 @@ async function AdminDashboardLoader() {
           profileDoc.experienceLabel || DEFAULT_PROFILE.experienceLabel,
         creativeApproach:
           profileDoc.creativeApproach || DEFAULT_PROFILE.creativeApproach,
-        profileImage: profileDoc.profileImage || "",
+        profileImage: profileDoc.profileImage || DEFAULT_PROFILE.profileImage,
         profileImageFileId: profileDoc.profileImageFileId || "",
         heroHeadline: profileDoc.heroHeadline || DEFAULT_PROFILE.heroHeadline,
         heroDescription:

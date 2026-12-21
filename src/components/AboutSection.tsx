@@ -25,16 +25,31 @@ export function AboutSection({ profile }: AboutSectionProps) {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5"
           >
-            <div className="relative overflow-hidden rounded-2xl border border-[rgba(149,172,192,0.18)] bg-gradient-surface p-3">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-dark-navy">
+            <div className="relative overflow-hidden rounded-2xl border border-[rgba(149,172,192,0.18)] bg-gradient-surface p-3 shadow-2xl">
+              <div className="relative w-full overflow-hidden rounded-xl bg-dark-navy">
                 {profile.profileImage ? (
-                  <img
-                    src={getOptimizedImageUrl(profile.profileImage, 900)}
-                    alt={`${profile.name} — Video Editor`}
-                    className="h-full w-full object-cover"
-                  />
+                  <div className="relative w-full overflow-hidden">
+                    <img
+                      src={getOptimizedImageUrl(profile.profileImage, 1000)}
+                      alt={`${profile.name} — Video Editor`}
+                      className="block h-auto w-full object-contain brightness-[0.94] contrast-[1.06] saturate-[0.78]"
+                    />
+                    {/* Midnight Network cinematic colour grade & vignette */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-navy/20 mix-blend-color"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/75 via-transparent to-midnight/20"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[rgba(149,172,192,0.16)] rounded-xl"
+                    />
+                  </div>
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-midnight p-8 text-center">
+                  <div className="flex aspect-square w-full flex-col items-center justify-center bg-gradient-midnight p-8 text-center">
                     <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[rgba(149,172,192,0.22)] bg-navy font-display text-3xl font-bold tracking-wider text-ice-blue">
                       R®
                     </div>
