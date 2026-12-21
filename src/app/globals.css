@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
+@theme {
+  --color-midnight: #010408;
+  --color-deep-black: #070C11;
+  --color-dark-navy: #0E151D;
+  --color-navy: #131F2B;
+  --color-slate-navy: #1D2733;
+  --color-steel-blue: #303F4F;
+  --color-blue-grey: #506375;
+  --color-ice-blue: #95ACC0;
+
+  --color-text-primary: #E7EDF3;
+  --color-text-secondary: #A9B6C3;
+  --color-text-muted: #748394;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --border-subtle: rgba(149, 172, 192, 0.14);
+  --border-hover: rgba(149, 172, 192, 0.4);
+  --gradient-midnight: linear-gradient(
+    135deg,
+    #010408 0%,
+    #0E151D 60%,
+    #131F2B 100%
+  );
+  --gradient-surface: linear-gradient(
+    145deg,
+    #131F2B 0%,
+    #070C11 100%
+  );
+  --gradient-glow: radial-gradient(
+    circle,
+    rgba(149, 172, 192, 0.12),
+    transparent 70%
+  );
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #010408;
+  color: #E7EDF3;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+}
+
+.bg-gradient-midnight {
+  background: var(--gradient-midnight);
+}
+
+.bg-gradient-surface {
+  background: var(--gradient-surface);
+}
+
+.bg-gradient-glow {
+  background: var(--gradient-glow);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.border-hover {
+  border-color: var(--border-hover);
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #010408;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1D2733;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #303F4F;
 }
