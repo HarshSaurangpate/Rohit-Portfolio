@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx src/scripts/seed.ts"
+    "seed": "npx --yes tsx src/scripts/seed.ts"
   },
   "dependencies": {
     "@imagekit/nodejs": "^7.15.0",
@@ -32,7 +32,6 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "4.3.3",
-    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }
